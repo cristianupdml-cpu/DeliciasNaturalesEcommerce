@@ -1,26 +1,40 @@
 package main;
 
-import dao.PedidoDAO;
-import model.Pedido;
+import service.PedidoService;
+import dao.UsuarioDAO;
+import dao.ProductoDAO;
 import model.Usuario;
-
-import java.util.Date;
+import model.Producto;
+import model.Pedido;
+import api.ApiService;
 
 public class Main {
 
+
     public static void main(String[] args) {
 
-        PedidoDAO pedidoDAO = new PedidoDAO();
+        PedidoService service = new PedidoService();
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
+        ProductoDAO productoDAO = new ProductoDAO();
 
-        Usuario usuario = new Usuario();
-        usuario.setIdUsuario(1); // usuario existente en la BD
+        Usuario usuario = usuarioDAO.buscarPorId(3);
+        Producto producto1 = productoDAO.buscarPorId(11);
+        Producto producto2 = productoDAO.buscarPorId(20);
 
-        Pedido pedido = new Pedido();
-        pedido.setFecha(new Date());
-        pedido.setTotal(50000);
-        pedido.setUsuario(usuario);
+        productoDAO.listarProductos();
 
-        pedidoDAO.guardarPedido(pedido);
+        Pedido pedido = service.crearPedido(usuario);
 
+        service.agregarProducto(producto1, 2);
+        service.agregarProducto(producto2, 1);
+
+        double total = service.calcularTotal();
+        System.out.println("Total: " + total);
+
+        service.confirmarPedido(pedido);
+
+
+        ApiService api = new ApiService();
+        api.obtenerDatos();
     }
 }

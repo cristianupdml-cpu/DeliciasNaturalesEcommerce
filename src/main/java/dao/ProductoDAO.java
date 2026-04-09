@@ -7,7 +7,15 @@ import util.HibernateUtil;
 
 import java.util.List;
 
+
 public class ProductoDAO {
+
+    public Producto buscarPorId(int id) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Producto producto = session.get(Producto.class, id);
+        session.close();
+        return producto;
+    }
 
     public void guardarProducto(Producto producto) {
 
@@ -85,5 +93,8 @@ public class ProductoDAO {
 
         transaction.commit();
         session.close();
+    }
+
+    public void actualizar(Producto p) {
     }
 }

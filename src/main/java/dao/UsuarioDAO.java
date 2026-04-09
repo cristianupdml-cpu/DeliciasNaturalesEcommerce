@@ -74,4 +74,11 @@ public class UsuarioDAO {
         transaction.commit();
         session.close();
     }
+
+    public Usuario buscarPorId(int id) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Usuario usuario = session.get(Usuario.class, id);
+        session.close();
+        return usuario;
+    }
 }
